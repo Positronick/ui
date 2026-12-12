@@ -7,7 +7,7 @@
 		DesignationTag,
 		Button,
 		ProgressBar
-	} from '$lib/index.js';
+	} from '#lib/index.js';
 
 	const { Story } = defineMeta({
 		title: 'Components/Backdrop',
