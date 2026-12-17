@@ -8,18 +8,26 @@
 	"pnpm": {
 		"overrides": {
 			"esbuild": "^0.28.1",
-			"@vitest/browser": ">=4.1.10 <5",
+			"@vitest/browser": ">=4.1.12 <5",
 			"js-yaml@>=4": ">=4.3.2 <5",
 			"js-yaml@<4": ">=3.15.2 <4",
-			"fast-uri": ">=3.1.6",
-			"brace-expansion": ">=5.0.9",
+			"fast-uri": ">=4.2.3",
+			"brace-expansion": ">=5.0.11",
+			"cross-spawn": ">=7.1.1",
+			"devalue": ">=5.9.3",
+			"launch-editor": ">=2.11.1",
+			"source-map-js": ">=1.2.2",
+			"ws": ">=8.23.0",
+			"zod": ">=4.6.6",
 			"nanoid": ">=3.3.18",
 			"postcss": ">=8.5.18",
-			"smol-toml": ">=1.7.1"
+			"minimatch": ">=11.0.8",
+			"semver": ">=7.8.6",
+			"smol-toml": ">=1.9.0"
 		}
 	},
 	"engines": {
-		"node": ">=22.12",
+		"node": ">=26",
 		"pnpm": ">=10"
 	},
 	"homepage": "https://github.com/Positronick/ui#readme",
@@ -101,21 +109,22 @@
 		"@eslint/compat": "^2.0.4",
 		"@eslint/js": "^10.0.1",
 		"@size-limit/file": "^12.1.0",
-		"@storybook/addon-a11y": "^10.4.1",
-		"@storybook/addon-docs": "^10.4.1",
-		"@storybook/addon-svelte-csf": "^5.1.2",
-		"@storybook/addon-vitest": "^10.4.1",
-		"@storybook/sveltekit": "^10.4.1",
-		"@sveltejs/adapter-static": "^3.0.10",
-		"@sveltejs/kit": "^2.57.0",
-		"@sveltejs/package": "^2.5.7",
+		"@storybook/addon-a11y": "^10.6.2",
+		"@storybook/addon-docs": "^10.6.2",
+		"@storybook/addon-svelte-csf": "^5.1.6",
+		"@storybook/addon-vitest": "^10.6.2",
+		"@storybook/sveltekit": "^10.6.2",
+		"@sveltejs/adapter-static": "^4.0.1",
+		"@sveltejs/kit": "^3.5.2",
+		"@sveltejs/load-config": "^0.2.2",
+		"@sveltejs/package": "^3.0.0",
 		"@sveltejs/vite-plugin-svelte": "^7.0.0",
 		"@types/node": "^26",
-		"@vitest/browser-playwright": "^4.1.9",
-		"@vitest/coverage-v8": "^4.1.9",
+		"@vitest/browser-playwright": "^4.1.11",
+		"@vitest/coverage-v8": "^4.1.11",
 		"eslint": "^10.2.0",
 		"eslint-config-prettier": "^10.1.8",
-		"eslint-plugin-storybook": "^10.4.1",
+		"eslint-plugin-storybook": "^10.6.2",
 		"eslint-plugin-svelte": "^3.17.0",
 		"globals": "^17.4.0",
 		"husky": "^9.1.7",
@@ -126,13 +135,13 @@
 		"prettier-plugin-svelte": "^4.1.1",
 		"publint": "^0.3.18",
 		"size-limit": "^12.1.0",
-		"storybook": "^10.4.1",
-		"svelte": "^5.55.2",
-		"svelte-check": "^4.4.6",
+		"storybook": "^10.6.2",
+		"svelte": "^5.57.2",
+		"svelte-check": "^4.7.5",
 		"typescript": "^6.0.2",
 		"typescript-eslint": "^8.58.1",
-		"vite": "^8.0.16",
-		"vitest": "^4.1.9",
+		"vite": "^8.4.0",
+		"vitest": "^4.1.12",
 		"vitest-browser-svelte": "^2.1.0"
 	},
 	"keywords": [
@@ -147,5 +156,9 @@
 		"the-machine",
 		"samaritan",
 		"surveillance-hud"
-	]
+	],
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
+	}
 }
