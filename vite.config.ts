@@ -1,3 +1,4 @@
+import adapter from '@sveltejs/adapter-static';
 import { defineConfig } from 'vitest/config';
 import { playwright } from '@vitest/browser-playwright';
 import { sveltekit } from '@sveltejs/kit/vite';
@@ -9,7 +10,22 @@ const dirname =
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
-	plugins: [sveltekit()],
+	plugins: [
+		sveltekit({
+			compilerOptions: {
+				// Force runes mode for the project, except for libraries. Can be removed in svelte 6.
+				runes: ({ filename }) =>
+					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
+			},
+
+			// The showcase app is a static, prerendered site (GitHub Pages / any static host).
+			adapter: adapter(),
+
+			// BASE_PATH lets CI serve the demo under a repo subpath, e.g. /ui on GitHub Pages.
+			// SvelteKit 3 types `base` as "" or a leading-slash path, so the env value is narrowed.
+			paths: { base: (process.env.BASE_PATH ?? '') as '' | `/${string}` }
+		})
+	],
 	test: {
 		passWithNoTests: true,
 		expect: {

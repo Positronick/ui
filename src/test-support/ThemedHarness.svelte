@@ -2,7 +2,7 @@
 	// Test-only harness: renders a component inside a <ThemeProvider> so its
 	// theme tokens resolve. Lives outside src/lib so it is never packaged.
 	import type { Component } from 'svelte';
-	import { ThemeProvider, type PositronickTheme } from '$lib/index.js';
+	import { ThemeProvider, type PositronickTheme } from '#lib/index.js';
 
 	interface Props {
 		theme?: PositronickTheme;

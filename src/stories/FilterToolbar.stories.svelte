@@ -7,7 +7,7 @@
 		Dropdown,
 		SortControl,
 		type SortDir
-	} from '$lib/index.js';
+	} from '#lib/index.js';
 
 	const { Story } = defineMeta({
 		title: 'Components/FilterToolbar',
