@@ -32,7 +32,7 @@ jobs:
       # Checks out the tagged commit, whose package.json/CHANGELOG.md already
       # carry the bumped version from `pnpm changeset version`. This job uploads
       # no artifacts, so artipacked does not apply.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.0 # zizmor: ignore[artipacked]
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 # zizmor: ignore[artipacked]
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       # No pnpm cache: this privileged publish job must not restore a store that a
       # less-trusted workflow could have poisoned (zizmor cache-poisoning). A
