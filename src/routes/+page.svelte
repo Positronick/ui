@@ -15,7 +15,7 @@
 		Loading,
 		Window,
 		type PositronickTheme
-	} from '$lib/index.js';
+	} from '#lib/index.js';
 
 	let interactive = $state<PositronickTheme>('machine');
 </script>

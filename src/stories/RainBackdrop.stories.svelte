@@ -6,7 +6,7 @@
 		StatusRow,
 		DesignationTag,
 		ThemeToggle
-	} from '$lib/index.js';
+	} from '#lib/index.js';
 
 	const { Story } = defineMeta({
 		title: 'Components/RainBackdrop',

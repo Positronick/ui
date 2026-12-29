@@ -1,6 +1,6 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import { ThemeProvider, Separator } from '$lib/index.js';
+	import { ThemeProvider, Separator } from '#lib/index.js';
 
 	const { Story } = defineMeta({
 		title: 'Components/Separator',

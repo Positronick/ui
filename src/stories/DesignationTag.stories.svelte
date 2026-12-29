@@ -1,6 +1,6 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
-	import { ThemeProvider, DesignationTag } from '$lib/index.js';
+	import { ThemeProvider, DesignationTag } from '#lib/index.js';
 
 	const { Story } = defineMeta({
 		title: 'Components/DesignationTag',
