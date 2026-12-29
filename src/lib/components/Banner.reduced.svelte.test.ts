@@ -10,7 +10,7 @@ import Banner from './Banner.svelte';
 
 describe('Banner (reduced motion)', () => {
 	test('reveals all words immediately when reduced motion is preferred', async () => {
-		render(ThemedHarness, {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Banner,
 			componentProps: { text: 'THE MACHINE WATCHES' }

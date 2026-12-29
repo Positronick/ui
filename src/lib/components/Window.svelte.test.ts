@@ -14,7 +14,7 @@ function details(): HTMLDetailsElement {
 
 describe('Window', () => {
 	test('renders its title and body, open by default', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Window,
 			componentProps: { title: 'System', children: body }
@@ -25,7 +25,7 @@ describe('Window', () => {
 	});
 
 	test('collapses when the title bar is activated', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Window,
 			componentProps: { title: 'System', children: body }
@@ -35,8 +35,8 @@ describe('Window', () => {
 	});
 
 	// Theme-driven chrome: The Machine has traffic-light dots; Samaritan a red bar.
-	test('The Machine shows traffic-light dots', () => {
-		render(ThemedHarness, {
+	test('The Machine shows traffic-light dots', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Window,
 			componentProps: { title: 'S', children: body }
@@ -47,8 +47,8 @@ describe('Window', () => {
 		).not.toBe('none');
 	});
 
-	test('Samaritan hides the dots and uses a red title bar', () => {
-		render(ThemedHarness, {
+	test('Samaritan hides the dots and uses a red title bar', async () => {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: Window,
 			componentProps: { title: 'S', children: body }

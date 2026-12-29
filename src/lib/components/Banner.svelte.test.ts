@@ -6,8 +6,8 @@ import Banner from './Banner.svelte';
 describe('Banner', () => {
 	// The word-by-word reveal is decorative; assistive tech must get the whole
 	// line at once, not letter by letter.
-	test('exposes the full text to screen readers and hides the animation', () => {
-		render(ThemedHarness, {
+	test('exposes the full text to screen readers and hides the animation', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Banner,
 			componentProps: { text: 'THE MACHINE IS WATCHING' }
@@ -16,14 +16,18 @@ describe('Banner', () => {
 		expect(document.querySelector('.pn-banner > span[aria-hidden="true"]')).not.toBeNull();
 	});
 
-	test('renders one span per word', () => {
-		render(ThemedHarness, { theme: 'machine', Comp: Banner, componentProps: { text: 'A B C D' } });
+	test('renders one span per word', async () => {
+		await render(ThemedHarness, {
+			theme: 'machine',
+			Comp: Banner,
+			componentProps: { text: 'A B C D' }
+		});
 		expect(document.querySelectorAll('.pn-banner__word')).toHaveLength(4);
 	});
 
 	// `solid` covers the Backdrop grid with the theme's base surface.
-	test('solid paints a white fill in Samaritan', () => {
-		render(ThemedHarness, {
+	test('solid paints a white fill in Samaritan', async () => {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: Banner,
 			componentProps: { text: 'SOLID', solid: true }

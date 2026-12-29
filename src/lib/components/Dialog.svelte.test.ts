@@ -8,7 +8,7 @@ const body = createRawSnippet(() => ({ render: () => `<p>Designation: POI-2187</
 
 describe('Dialog', () => {
 	test('opens modally and is labelled by its title', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Dialog,
 			componentProps: { open: true, title: 'Subject dossier', children: body }
@@ -22,7 +22,7 @@ describe('Dialog', () => {
 
 	test('Escape/close reports onclose and flips open to false', async () => {
 		let closed = 0;
-		render(ThemedHarness, {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Dialog,
 			componentProps: { open: true, title: 'T', onclose: () => (closed += 1), children: body }
@@ -35,7 +35,7 @@ describe('Dialog', () => {
 
 	test('clicking the backdrop closes it and reports onclose exactly once', async () => {
 		let closed = 0;
-		render(ThemedHarness, {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Dialog,
 			componentProps: { open: true, title: 'T', onclose: () => (closed += 1), children: body }
@@ -64,7 +64,7 @@ describe('Dialog', () => {
 		opener.focus();
 		expect(document.activeElement).toBe(opener); // captured as previouslyFocused on open
 
-		render(ThemedHarness, {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Dialog,
 			componentProps: { open: true, title: 'T', children: body }
@@ -84,7 +84,7 @@ describe('Dialog', () => {
 		opener.focus();
 		expect(document.activeElement).toBe(opener);
 
-		const { unmount } = render(ThemedHarness, {
+		const { unmount } = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Dialog,
 			componentProps: { open: true, title: 'T', children: body }
@@ -99,7 +99,7 @@ describe('Dialog', () => {
 	});
 
 	test('a titleless dialog is named by aria-label', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Dialog,
 			componentProps: { open: true, 'aria-label': 'Subject dossier', children: body }
@@ -109,8 +109,8 @@ describe('Dialog', () => {
 			.toBeInTheDocument();
 	});
 
-	test('exposes the overlay token on the theme root', () => {
-		render(ThemedHarness, {
+	test('exposes the overlay token on the theme root', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Dialog,
 			componentProps: { open: true, title: 'T', children: body }
@@ -121,8 +121,8 @@ describe('Dialog', () => {
 		);
 	});
 
-	test('inverts to the opposite theme polarity by default', () => {
-		render(ThemedHarness, {
+	test('inverts to the opposite theme polarity by default', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Dialog,
 			componentProps: { open: true, title: 'T', children: body }
@@ -132,8 +132,8 @@ describe('Dialog', () => {
 		);
 	});
 
-	test('invert={false} keeps the surrounding theme', () => {
-		render(ThemedHarness, {
+	test('invert={false} keeps the surrounding theme', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Dialog,
 			componentProps: { open: true, invert: false, title: 'T', children: body }
@@ -141,8 +141,8 @@ describe('Dialog', () => {
 		expect(document.querySelector('dialog.pn-dialog')!.getAttribute('data-theme')).toBeNull();
 	});
 
-	test('outside a ThemeProvider it mounts with no inversion (no crash)', () => {
-		render(Dialog, { open: true, title: 'T', children: body });
+	test('outside a ThemeProvider it mounts with no inversion (no crash)', async () => {
+		await render(Dialog, { open: true, title: 'T', children: body });
 		expect(document.querySelector('dialog.pn-dialog')!.getAttribute('data-theme')).toBeNull();
 	});
 
@@ -159,7 +159,7 @@ describe('Dialog', () => {
 		opener.focus();
 		expect(document.activeElement).toBe(opener);
 
-		const screen = render(Dialog, { open: false, title: 'T', children: body });
+		const screen = await render(Dialog, { open: false, title: 'T', children: body });
 		await screen.rerender({ open: true, title: 'T', children: body });
 
 		const el = document.querySelector('dialog.pn-dialog') as HTMLDialogElement;
@@ -178,7 +178,7 @@ describe('Dialog', () => {
 		document.body.appendChild(opener);
 		opener.focus();
 
-		const screen = render(Dialog, { open: false, title: 'T', children: body });
+		const screen = await render(Dialog, { open: false, title: 'T', children: body });
 		await screen.rerender({ open: true, title: 'T', children: body });
 
 		const el = document.querySelector('dialog.pn-dialog') as HTMLDialogElement;
@@ -194,9 +194,9 @@ describe('Dialog', () => {
 
 	// Polarity inversion alone is the dialog's figure-ground cue — no neon glow,
 	// even when the inverted surface is Machine-themed.
-	test('no glow in either polarity', () => {
+	test('no glow in either polarity', async () => {
 		for (const theme of ['samaritan', 'machine'] as const) {
-			render(ThemedHarness, {
+			await render(ThemedHarness, {
 				theme,
 				Comp: Dialog,
 				componentProps: { open: true, title: 'T', children: body }

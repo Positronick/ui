@@ -27,14 +27,14 @@ function plus(): SVGPathElement {
 }
 
 describe('PositronickMark', () => {
-	test('renders an <svg> sized to the default size', () => {
-		render(ThemedHarness, { theme: 'machine', Comp: PositronickMark, componentProps: {} });
+	test('renders an <svg> sized to the default size', async () => {
+		await render(ThemedHarness, { theme: 'machine', Comp: PositronickMark, componentProps: {} });
 		expect(mark()).toBeInstanceOf(SVGSVGElement);
 		expect(getComputedStyle(mark()).width).toBe('34px');
 	});
 
-	test('the size prop drives the rendered width', () => {
-		render(ThemedHarness, {
+	test('the size prop drives the rendered width', async () => {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: PositronickMark,
 			componentProps: { size: 48 }
@@ -42,13 +42,13 @@ describe('PositronickMark', () => {
 		expect(getComputedStyle(mark()).width).toBe('48px');
 	});
 
-	test('default (mono=false) paints the orbital ring brand red', () => {
-		render(ThemedHarness, { theme: 'machine', Comp: PositronickMark, componentProps: {} });
+	test('default (mono=false) paints the orbital ring brand red', async () => {
+		await render(ThemedHarness, { theme: 'machine', Comp: PositronickMark, componentProps: {} });
 		expect(getComputedStyle(ring()).fill).toBe(BRAND_RED);
 	});
 
-	test('mono=true tints the ring with currentColor, not the brand red', () => {
-		render(ThemedHarness, {
+	test('mono=true tints the ring with currentColor, not the brand red', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: PositronickMark,
 			componentProps: { mono: true }
@@ -59,13 +59,13 @@ describe('PositronickMark', () => {
 		expect(fill).toBe('rgb(255, 255, 255)');
 	});
 
-	test('the plus follows currentColor (= ink) — white in The Machine', () => {
-		render(ThemedHarness, { theme: 'machine', Comp: PositronickMark, componentProps: {} });
+	test('the plus follows currentColor (= ink) — white in The Machine', async () => {
+		await render(ThemedHarness, { theme: 'machine', Comp: PositronickMark, componentProps: {} });
 		expect(getComputedStyle(plus()).fill).toBe('rgb(255, 255, 255)');
 	});
 
-	test('the plus follows currentColor (= ink) — near-black in Samaritan', () => {
-		render(ThemedHarness, { theme: 'samaritan', Comp: PositronickMark, componentProps: {} });
+	test('the plus follows currentColor (= ink) — near-black in Samaritan', async () => {
+		await render(ThemedHarness, { theme: 'samaritan', Comp: PositronickMark, componentProps: {} });
 		expect(getComputedStyle(plus()).fill).toBe('rgb(0, 0, 0)');
 	});
 });

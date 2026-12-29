@@ -5,7 +5,7 @@ import Input from './Input.svelte';
 
 describe('Input', () => {
 	test('renders a real <input> with an accessible name', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Input,
 			componentProps: { 'aria-label': 'Designation' }
@@ -13,8 +13,8 @@ describe('Input', () => {
 		await expect.element(screen.getByRole('textbox', { name: 'Designation' })).toBeInTheDocument();
 	});
 
-	test('reflects the provided value', () => {
-		render(ThemedHarness, {
+	test('reflects the provided value', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Input,
 			componentProps: { 'aria-label': 'x', value: 'ROOT' }
@@ -22,8 +22,8 @@ describe('Input', () => {
 		expect((document.querySelector('input.pn-input') as HTMLInputElement).value).toBe('ROOT');
 	});
 
-	test('passes through native attributes via {...rest}', () => {
-		render(ThemedHarness, {
+	test('passes through native attributes via {...rest}', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Input,
 			componentProps: { 'aria-label': 'Email', type: 'email', placeholder: 'you@example.com' }
@@ -33,8 +33,8 @@ describe('Input', () => {
 		expect(el.placeholder).toBe('you@example.com');
 	});
 
-	test('aria-invalid turns the border to the accent (full red in The Machine)', () => {
-		render(ThemedHarness, {
+	test('aria-invalid turns the border to the accent (full red in The Machine)', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Input,
 			componentProps: { 'aria-label': 'x', 'aria-invalid': true }
@@ -44,8 +44,8 @@ describe('Input', () => {
 		).toBe('rgb(255, 0, 0)');
 	});
 
-	test('is genuinely disabled and dimmed when disabled', () => {
-		render(ThemedHarness, {
+	test('is genuinely disabled and dimmed when disabled', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Input,
 			componentProps: { 'aria-label': 'x', disabled: true }
@@ -55,8 +55,8 @@ describe('Input', () => {
 		expect(getComputedStyle(el).opacity).toBe('0.4');
 	});
 
-	test('uses the subtle surface-1 fill in Samaritan', () => {
-		render(ThemedHarness, {
+	test('uses the subtle surface-1 fill in Samaritan', async () => {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: Input,
 			componentProps: { 'aria-label': 'x' }

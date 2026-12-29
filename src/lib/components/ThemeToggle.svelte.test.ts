@@ -5,7 +5,7 @@ import ThemeToggle from './ThemeToggle.svelte';
 
 describe('ThemeToggle', () => {
 	test('is a switch checked in The Machine (the dark end)', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: ThemeToggle,
 			componentProps: {}
@@ -16,7 +16,7 @@ describe('ThemeToggle', () => {
 	});
 
 	test('is a switch unchecked in Samaritan (the light end)', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: ThemeToggle,
 			componentProps: {}
@@ -31,7 +31,7 @@ describe('ThemeToggle', () => {
 	// deterministic, and the two directions cover both branches of flip()'s ternary.
 	test('toggling from Samaritan reports the dark theme', async () => {
 		let received: string | null = null;
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: ThemeToggle,
 			componentProps: { onchange: (t: string) => (received = t) }
@@ -42,7 +42,7 @@ describe('ThemeToggle', () => {
 
 	test('toggling from The Machine reports the light theme', async () => {
 		let received: string | null = null;
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: ThemeToggle,
 			componentProps: { onchange: (t: string) => (received = t) }
@@ -53,7 +53,7 @@ describe('ThemeToggle', () => {
 
 	// onchange is optional: the switch must still toggle without a handler.
 	test('toggles without an onchange handler', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: ThemeToggle,
 			componentProps: {}

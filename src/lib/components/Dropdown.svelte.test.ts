@@ -11,8 +11,8 @@ const options = [
 const props = (value: string | null = null) => ({ value, options, label: 'Framework' });
 
 describe('Dropdown', () => {
-	test('is a collapsed disclosure trigger with no menu shown', () => {
-		render(ThemedHarness, { theme: 'machine', Comp: Dropdown, componentProps: props() });
+	test('is a collapsed disclosure trigger with no menu shown', async () => {
+		await render(ThemedHarness, { theme: 'machine', Comp: Dropdown, componentProps: props() });
 		const trigger = document.querySelector('.pn-dropdown .pn-chip') as HTMLElement;
 		// Honest disclosure: the popup contains plain buttons, not menuitems, so the
 		// trigger must not claim aria-haspopup="menu".
@@ -23,7 +23,7 @@ describe('Dropdown', () => {
 	});
 
 	test('opens the menu on trigger click', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Dropdown,
 			componentProps: props()
@@ -36,7 +36,7 @@ describe('Dropdown', () => {
 	});
 
 	test('selecting an option sets the value and closes', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Dropdown,
 			componentProps: props()
@@ -50,7 +50,7 @@ describe('Dropdown', () => {
 	});
 
 	test('closes on outside click', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Dropdown,
 			componentProps: props()
@@ -62,7 +62,7 @@ describe('Dropdown', () => {
 	});
 
 	test('closes on Escape', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Dropdown,
 			componentProps: props()
@@ -74,7 +74,7 @@ describe('Dropdown', () => {
 	});
 
 	test('the open trigger is wired to the menu via aria-controls', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Dropdown,
 			componentProps: props()
@@ -88,7 +88,7 @@ describe('Dropdown', () => {
 	});
 
 	test('focuses the first option on open', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Dropdown,
 			componentProps: props()
@@ -101,7 +101,7 @@ describe('Dropdown', () => {
 	});
 
 	test('Escape returns focus to the trigger', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Dropdown,
 			componentProps: props()
@@ -114,7 +114,7 @@ describe('Dropdown', () => {
 	});
 
 	test('selecting an option returns focus to the trigger', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Dropdown,
 			componentProps: props()
@@ -126,7 +126,7 @@ describe('Dropdown', () => {
 	});
 
 	test('defaults to right-aligned (align="end"), unchanged from prior behaviour', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Dropdown,
 			componentProps: props()
@@ -143,7 +143,7 @@ describe('Dropdown', () => {
 	});
 
 	test('align="start" opens the menu from the left edge, not the right', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Dropdown,
 			componentProps: { ...props(), align: 'start' }

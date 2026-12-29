@@ -7,8 +7,8 @@ import Tooltip from './Tooltip.svelte';
 const trigger = createRawSnippet(() => ({ render: () => `<button>info</button>` }));
 
 describe('Tooltip', () => {
-	test('is hidden until hovered/focused', () => {
-		render(ThemedHarness, {
+	test('is hidden until hovered/focused', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Tooltip,
 			componentProps: { text: 'Subject under surveillance', children: trigger }
@@ -21,7 +21,7 @@ describe('Tooltip', () => {
 	});
 
 	test('opens on pointer enter and links the focusable trigger via aria-describedby', async () => {
-		render(ThemedHarness, {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Tooltip,
 			componentProps: { text: 'Subject under surveillance', children: trigger }
@@ -39,7 +39,7 @@ describe('Tooltip', () => {
 	});
 
 	test('Escape dismisses it', async () => {
-		render(ThemedHarness, {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Tooltip,
 			componentProps: { text: 'Tip', children: trigger }
@@ -52,7 +52,7 @@ describe('Tooltip', () => {
 	});
 
 	test('places the bubble on the requested side', async () => {
-		render(ThemedHarness, {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Tooltip,
 			componentProps: { text: 'Tip', side: 'bottom', children: trigger }
@@ -65,7 +65,7 @@ describe('Tooltip', () => {
 	});
 
 	test('respects a show delay', async () => {
-		render(ThemedHarness, {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Tooltip,
 			componentProps: { text: 'Tip', delay: 80, children: trigger }
@@ -79,7 +79,7 @@ describe('Tooltip', () => {
 	});
 
 	test('the bubble inverts to the opposite polarity; the trigger keeps the page theme', async () => {
-		render(ThemedHarness, {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: Tooltip,
 			componentProps: { text: 'Tip', children: trigger }
@@ -95,7 +95,7 @@ describe('Tooltip', () => {
 	});
 
 	test('the inverted bubble is opaque, not a translucent lift over the page', async () => {
-		render(ThemedHarness, {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: Tooltip,
 			componentProps: { text: 'Tip', children: trigger }
@@ -110,7 +110,7 @@ describe('Tooltip', () => {
 	});
 
 	test('invert={false} keeps the bubble in the surrounding theme', async () => {
-		render(ThemedHarness, {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: Tooltip,
 			componentProps: { text: 'Tip', invert: false, children: trigger }
@@ -122,7 +122,7 @@ describe('Tooltip', () => {
 	});
 
 	test('outside a ThemeProvider it mounts with no inversion (no crash)', async () => {
-		render(Tooltip, { text: 'Tip', children: trigger });
+		await render(Tooltip, { text: 'Tip', children: trigger });
 		const wrapper = document.querySelector('.pn-tooltip') as HTMLElement;
 		wrapper.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }));
 		await expect.poll(() => document.querySelector('.pn-tooltip__bubble')).not.toBeNull();

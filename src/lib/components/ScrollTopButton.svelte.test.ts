@@ -10,29 +10,29 @@ function btn(): HTMLButtonElement {
 }
 
 describe('ScrollTopButton', () => {
-	test('renders a button with the "Back to top" accessible label', () => {
-		render(ThemedHarness, { theme: 'machine', Comp: ScrollTopButton, componentProps: {} });
+	test('renders a button with the "Back to top" accessible label', async () => {
+		await render(ThemedHarness, { theme: 'machine', Comp: ScrollTopButton, componentProps: {} });
 		const button = btn();
 		expect(button.tagName).toBe('BUTTON');
 		expect(button.getAttribute('aria-label')).toBe('Back to top');
 	});
 
-	test('is hidden and out of the tab order at rest (no scroll)', () => {
+	test('is hidden and out of the tab order at rest (no scroll)', async () => {
 		// No <main> and no scroll, so it must stay in its hidden initial state.
-		render(ThemedHarness, { theme: 'machine', Comp: ScrollTopButton, componentProps: {} });
+		await render(ThemedHarness, { theme: 'machine', Comp: ScrollTopButton, componentProps: {} });
 		const button = btn();
 		expect(button.getAttribute('aria-hidden')).toBe('true');
 		expect(button.getAttribute('tabindex')).toBe('-1');
 		expect(button.classList.contains('visible')).toBe(false);
 	});
 
-	test('rests on the line border in The Machine', () => {
-		render(ThemedHarness, { theme: 'machine', Comp: ScrollTopButton, componentProps: {} });
+	test('rests on the line border in The Machine', async () => {
+		await render(ThemedHarness, { theme: 'machine', Comp: ScrollTopButton, componentProps: {} });
 		expect(getComputedStyle(btn()).borderTopColor).toBe('rgb(170, 163, 163)');
 	});
 
-	test('rests on the line border in Samaritan', () => {
-		render(ThemedHarness, { theme: 'samaritan', Comp: ScrollTopButton, componentProps: {} });
+	test('rests on the line border in Samaritan', async () => {
+		await render(ThemedHarness, { theme: 'samaritan', Comp: ScrollTopButton, componentProps: {} });
 		expect(getComputedStyle(btn()).borderTopColor).toBe('rgba(0, 0, 0, 0.45)');
 	});
 
@@ -41,7 +41,7 @@ describe('ScrollTopButton', () => {
 		// means the resting scrollTop (0) already exceeds it, so the on-mount scroll check
 		// flips visible. Paired with the hidden-at-rest test (default 600 → hidden at 0),
 		// this proves the threshold prop gates visibility in both directions.
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: ScrollTopButton,
 			componentProps: { threshold: -1 }
@@ -55,7 +55,7 @@ describe('ScrollTopButton', () => {
 	});
 
 	test('clicking scrolls to the top and moves focus to the scroller (focus management)', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: ScrollTopButton,
 			componentProps: { threshold: -1 }

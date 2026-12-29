@@ -5,7 +5,7 @@ import Separator from './Separator.svelte';
 
 describe('Separator', () => {
 	test('is a separator with horizontal orientation by default', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Separator
 		});
@@ -15,7 +15,7 @@ describe('Separator', () => {
 	});
 
 	test('reflects a vertical orientation', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Separator,
 			componentProps: { orientation: 'vertical' }
@@ -25,8 +25,8 @@ describe('Separator', () => {
 			.toHaveAttribute('aria-orientation', 'vertical');
 	});
 
-	test('horizontal is a hairline tall, vertical is a hairline wide', () => {
-		render(ThemedHarness, {
+	test('horizontal is a hairline tall, vertical is a hairline wide', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Separator,
 			componentProps: { orientation: 'horizontal' }
@@ -36,8 +36,8 @@ describe('Separator', () => {
 		);
 	});
 
-	test('paints the neutral line color in The Machine', () => {
-		render(ThemedHarness, {
+	test('paints the neutral line color in The Machine', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Separator
 		});
@@ -46,8 +46,8 @@ describe('Separator', () => {
 		).toBe('rgb(170, 163, 163)');
 	});
 
-	test('paints the neutral line color in Samaritan', () => {
-		render(ThemedHarness, {
+	test('paints the neutral line color in Samaritan', async () => {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: Separator
 		});

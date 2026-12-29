@@ -10,7 +10,7 @@ afterEach(() => store.items.splice(0));
 
 describe('Toaster', () => {
 	test('announces non-error toasts via the persistent polite live region', async () => {
-		render(ThemedHarness, { theme: 'machine', Comp: Toaster });
+		await render(ThemedHarness, { theme: 'machine', Comp: Toaster });
 		// The container is a pre-existing live region (so insertions are announced);
 		// non-error toasts rely on it rather than a per-toast role=status.
 		expect(document.querySelector('.pn-toaster')!.getAttribute('aria-live')).toBe('polite');
@@ -24,14 +24,14 @@ describe('Toaster', () => {
 	});
 
 	test('an error toast is an assertive alert', async () => {
-		render(ThemedHarness, { theme: 'machine', Comp: Toaster });
+		await render(ThemedHarness, { theme: 'machine', Comp: Toaster });
 		toast('Threat detected', { level: 'error', duration: 0 });
 		await expect.poll(() => document.querySelector('.pn-toast')).not.toBeNull();
 		expect(document.querySelector('.pn-toast')!.getAttribute('role')).toBe('alert');
 	});
 
 	test('can be dismissed by id', async () => {
-		render(ThemedHarness, { theme: 'machine', Comp: Toaster });
+		await render(ThemedHarness, { theme: 'machine', Comp: Toaster });
 		const id = toast('Dismiss me', { duration: 0 });
 		await expect.poll(() => document.querySelector('.pn-toast')).not.toBeNull();
 		dismiss(id);
@@ -39,13 +39,13 @@ describe('Toaster', () => {
 	});
 
 	test('auto-dismisses after its duration', async () => {
-		render(ThemedHarness, { theme: 'machine', Comp: Toaster });
+		await render(ThemedHarness, { theme: 'machine', Comp: Toaster });
 		toast('Fleeting', { duration: 60 });
 		await expect.poll(() => document.querySelector('.pn-toast')).not.toBeNull();
 		await expect.poll(() => document.querySelector('.pn-toast'), { timeout: 2000 }).toBeNull();
 	});
 
-	test('a negative duration falls back to the default, not a permanent toast', () => {
+	test('a negative duration falls back to the default, not a permanent toast', async () => {
 		// A negative computed duration must not slip past the finite-check and become
 		// a countdown-less, permanent toast; it falls back to the 5000ms default so it
 		// still auto-dismisses.
@@ -53,25 +53,29 @@ describe('Toaster', () => {
 		expect(store.items[0].duration).toBe(5000);
 	});
 
-	test('inverts to the opposite theme polarity by default', () => {
-		render(ThemedHarness, { theme: 'samaritan', Comp: Toaster });
+	test('inverts to the opposite theme polarity by default', async () => {
+		await render(ThemedHarness, { theme: 'samaritan', Comp: Toaster });
 		expect(document.querySelector('.pn-toaster')!.getAttribute('data-theme')).toBe('machine');
 	});
 
-	test('invert={false} keeps the surrounding theme', () => {
-		render(ThemedHarness, { theme: 'samaritan', Comp: Toaster, componentProps: { invert: false } });
+	test('invert={false} keeps the surrounding theme', async () => {
+		await render(ThemedHarness, {
+			theme: 'samaritan',
+			Comp: Toaster,
+			componentProps: { invert: false }
+		});
 		expect(document.querySelector('.pn-toaster')!.getAttribute('data-theme')).toBeNull();
 	});
 
-	test('outside a ThemeProvider it mounts with no inversion (no crash)', () => {
-		render(Toaster, {});
+	test('outside a ThemeProvider it mounts with no inversion (no crash)', async () => {
+		await render(Toaster, {});
 		expect(document.querySelector('.pn-toaster')!.getAttribute('data-theme')).toBeNull();
 	});
 
 	// Inversion means toasts render in the OPPOSITE theme of the page, so the
 	// Machine status palette appears on a Samaritan page and vice versa.
 	test('toasts on a Samaritan page use the Machine success accent', async () => {
-		render(ThemedHarness, { theme: 'samaritan', Comp: Toaster });
+		await render(ThemedHarness, { theme: 'samaritan', Comp: Toaster });
 		toast('ok', { level: 'success', duration: 0 });
 		await expect.poll(() => document.querySelector('.pn-toast')).not.toBeNull();
 		expect(
@@ -80,7 +84,7 @@ describe('Toaster', () => {
 	});
 
 	test('toasts on a Machine page collapse to Samaritan monochrome ink', async () => {
-		render(ThemedHarness, { theme: 'machine', Comp: Toaster });
+		await render(ThemedHarness, { theme: 'machine', Comp: Toaster });
 		toast('ok', { level: 'success', duration: 0 });
 		await expect.poll(() => document.querySelector('.pn-toast')).not.toBeNull();
 		expect(

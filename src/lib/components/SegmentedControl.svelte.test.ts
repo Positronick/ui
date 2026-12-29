@@ -11,7 +11,7 @@ const options = [
 
 describe('SegmentedControl', () => {
 	test('is a labelled group with exactly one active segment', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: SegmentedControl,
 			componentProps: { value: 'name', options, label: 'Sort', ariaLabel: 'Sort order' }
@@ -24,7 +24,7 @@ describe('SegmentedControl', () => {
 	});
 
 	test('selecting another segment moves the active state (no toggle-off)', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: SegmentedControl,
 			componentProps: { value: 'name', options, ariaLabel: 'Sort order' }

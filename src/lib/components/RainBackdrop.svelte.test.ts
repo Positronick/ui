@@ -45,7 +45,7 @@ function inkShade(): 'light' | 'dark' | null {
 
 describe('RainBackdrop', () => {
 	test('renders content above the rain layer, layer is decorative and non-interactive', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: RainBackdrop,
 			componentProps: { children: body }
@@ -56,8 +56,8 @@ describe('RainBackdrop', () => {
 		expect(getComputedStyle(layer()).pointerEvents).toBe('none');
 	});
 
-	test('fills the viewport (does not collapse to content height)', () => {
-		render(ThemedHarness, {
+	test('fills the viewport (does not collapse to content height)', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: RainBackdrop,
 			componentProps: { children: body }
@@ -68,7 +68,7 @@ describe('RainBackdrop', () => {
 	});
 
 	test('sizes the canvas backing store to the layer at (capped) devicePixelRatio', async () => {
-		render(ThemedHarness, {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: RainBackdrop,
 			componentProps: { children: body }
@@ -79,7 +79,7 @@ describe('RainBackdrop', () => {
 	});
 
 	test('rain animates: frames are painted and change over time', async () => {
-		render(ThemedHarness, {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: RainBackdrop,
 			componentProps: { children: body, intensity: 1 }
@@ -90,7 +90,7 @@ describe('RainBackdrop', () => {
 	});
 
 	test('rain uses the theme ink: white on The Machine, recolors to black when the theme flips', async () => {
-		render(ThemedHarness, {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: RainBackdrop,
 			// High speed exercises bottom impacts (splash bursts) while we watch colors.
@@ -103,7 +103,7 @@ describe('RainBackdrop', () => {
 	});
 
 	test('intensity 0 paints no rain', async () => {
-		render(ThemedHarness, {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: RainBackdrop,
 			componentProps: { children: body, intensity: 0 }
@@ -116,7 +116,7 @@ describe('RainBackdrop', () => {
 	});
 
 	test('edge props render and animate without error', async () => {
-		render(ThemedHarness, {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: RainBackdrop,
 			componentProps: { children: body, intensity: 1, accentRatio: 1, speed: 5, splash: false }
