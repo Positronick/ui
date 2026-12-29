@@ -55,8 +55,9 @@
 <nav class="pn-section-nav {className}" aria-label={label} bind:this={navEl}>
 	{#each items as item (item.href)}
 		{@const active = isActive(item, current)}
-		<a href={item.href} class:on={active} aria-current={active ? 'page' : undefined}>{item.label}</a
-		>
+		<a href={item.href} class:on={active} aria-current={active ? 'page' : undefined}>
+			{item.label}
+		</a>
 	{/each}
 </nav>
 

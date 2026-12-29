@@ -74,8 +74,10 @@
 	<div class="pn-terminal__line">
 		<span class="pn-terminal__sigil">{prompt}</span><span
 			class="pn-terminal__command"
-			bind:this={commandEl}>{@render children?.()}</span
-		>{#if cursor}<span class="pn-terminal__cursor" aria-hidden="true"></span>{/if}
+			bind:this={commandEl}
+		>
+			{@render children?.()}
+		</span>{#if cursor}<span class="pn-terminal__cursor" aria-hidden="true"></span>{/if}
 	</div>
 	{#if children}
 		<span class="pn-terminal__live" aria-live="polite">{copied ? 'Copied' : ''}</span>

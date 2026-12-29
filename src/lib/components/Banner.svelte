@@ -36,9 +36,9 @@
 	<!-- Full text for assistive tech; the animated words are decorative. -->
 	<span class="pn-sr-only">{text}</span>
 	<span aria-hidden="true">
-		{#each words as word, i (i)}<span class="pn-banner__word" class:visible={i < shown}
-				>{word + ' '}</span
-			>{/each}
+		{#each words as word, i (i)}<span class="pn-banner__word" class:visible={i < shown}>
+				{word + ' '}
+			</span>{/each}
 	</span>
 </p>
 

@@ -13,8 +13,9 @@
 		<Button onclick={() => toast('Target acquired', { level: 'success' })}>Success</Button>
 		<Button onclick={() => toast('System relevance updated', { level: 'info' })}>Info</Button>
 		<Button onclick={() => toast('Anomaly detected', { level: 'warning' })}>Warning</Button>
-		<Button tone="threat" onclick={() => toast('Threat detected', { level: 'error' })}>Error</Button
-		>
+		<Button tone="threat" onclick={() => toast('Threat detected', { level: 'error' })}>
+			Error
+		</Button>
 	</div>
 	<Toaster />
 {/snippet}
@@ -34,9 +35,9 @@
 	<ThemeProvider theme="samaritan">
 		<div style="padding: 1.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
 			<Button onclick={() => toast('Target acquired', { level: 'success' })}>Success</Button>
-			<Button tone="threat" onclick={() => toast('Threat detected', { level: 'error' })}
-				>Error</Button
-			>
+			<Button tone="threat" onclick={() => toast('Threat detected', { level: 'error' })}>
+				Error
+			</Button>
 		</div>
 		<Toaster invert={false} />
 	</ThemeProvider>

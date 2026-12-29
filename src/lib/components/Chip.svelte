@@ -56,8 +56,10 @@
 		class="pn-chip {className}"
 		data-active={active || undefined}
 		aria-current={current ? 'page' : undefined}
-		aria-label={ariaLabel}>{@render children()}</a
+		aria-label={ariaLabel}
 	>
+		{@render children()}
+	</a>
 {:else}
 	<button
 		type="button"
@@ -69,8 +71,10 @@
 		aria-expanded={isTrigger ? expanded : undefined}
 		aria-controls={ariaControls}
 		aria-label={ariaLabel}
-		{onclick}>{@render children()}</button
+		{onclick}
 	>
+		{@render children()}
+	</button>
 {/if}
 
 <style>
