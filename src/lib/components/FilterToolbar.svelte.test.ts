@@ -12,7 +12,7 @@ const input = () => document.querySelector('.pn-toolbar__search') as HTMLInputEl
 
 describe('FilterToolbar', () => {
 	test('renders a search input named by its placeholder', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: FilterToolbar,
 			componentProps: baseProps()
@@ -23,7 +23,7 @@ describe('FilterToolbar', () => {
 	});
 
 	test('Escape clears the search text', async () => {
-		render(ThemedHarness, {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: FilterToolbar,
 			componentProps: baseProps({ value: 'reese' })
@@ -34,7 +34,7 @@ describe('FilterToolbar', () => {
 	});
 
 	test('"/" pressed anywhere focuses the search input', async () => {
-		render(ThemedHarness, {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: FilterToolbar,
 			componentProps: baseProps()
@@ -44,7 +44,7 @@ describe('FilterToolbar', () => {
 	});
 
 	test('"/" while typing in another field does not steal focus', async () => {
-		render(ThemedHarness, {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: FilterToolbar,
 			componentProps: baseProps()
@@ -60,7 +60,7 @@ describe('FilterToolbar', () => {
 	});
 
 	test('shortcutKey={null} disables the global shortcut', async () => {
-		render(ThemedHarness, {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: FilterToolbar,
 			componentProps: baseProps({ shortcutKey: null })
@@ -71,7 +71,7 @@ describe('FilterToolbar', () => {
 	});
 
 	test('the status readout is a live region', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: FilterToolbar,
 			componentProps: baseProps({ status: '12 / 87' })
@@ -81,8 +81,8 @@ describe('FilterToolbar', () => {
 		await expect.element(status).toHaveTextContent('12 / 87');
 	});
 
-	test('the token row is hidden when no filters are active', () => {
-		render(ThemedHarness, {
+	test('the token row is hidden when no filters are active', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: FilterToolbar,
 			componentProps: baseProps({ filters: [] })
@@ -92,7 +92,7 @@ describe('FilterToolbar', () => {
 
 	test('clicking a token removes that filter and refocuses the search input', async () => {
 		let removed = 0;
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: FilterToolbar,
 			componentProps: baseProps({
@@ -107,7 +107,7 @@ describe('FilterToolbar', () => {
 
 	test('the clear button clears everything via onclear', async () => {
 		let cleared = 0;
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: FilterToolbar,
 			componentProps: baseProps({
@@ -120,7 +120,7 @@ describe('FilterToolbar', () => {
 	});
 
 	test('no clear button without an onclear handler', async () => {
-		render(ThemedHarness, {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: FilterToolbar,
 			componentProps: baseProps({ filters: [{ label: 'F', remove: () => {} }] })

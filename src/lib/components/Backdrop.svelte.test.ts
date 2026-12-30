@@ -16,7 +16,7 @@ function layer(): HTMLElement {
 
 describe('Backdrop', () => {
 	test('renders content above the grid layer', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: Backdrop,
 			componentProps: { children: body }
@@ -26,8 +26,8 @@ describe('Backdrop', () => {
 		expect(document.querySelector('.pn-backdrop__layer')).not.toBeNull();
 	});
 
-	test('fills the viewport (does not collapse to content height)', () => {
-		render(ThemedHarness, {
+	test('fills the viewport (does not collapse to content height)', async () => {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: Backdrop,
 			componentProps: { children: body }
@@ -40,8 +40,8 @@ describe('Backdrop', () => {
 		expect(root.getBoundingClientRect().height).toBeGreaterThanOrEqual(window.innerHeight);
 	});
 
-	test('paints a four-layer graph-paper grid', () => {
-		render(ThemedHarness, {
+	test('paints a four-layer graph-paper grid', async () => {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: Backdrop,
 			componentProps: { children: body }
@@ -51,8 +51,8 @@ describe('Backdrop', () => {
 		expect(bg.match(/linear-gradient/g)?.length).toBe(4); // 2 major + 2 minor
 	});
 
-	test('major grid repeats at 5x the minor cell', () => {
-		render(ThemedHarness, {
+	test('major grid repeats at 5x the minor cell', async () => {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: Backdrop,
 			componentProps: { children: body }
@@ -62,8 +62,8 @@ describe('Backdrop', () => {
 		expect(size).toContain('24px 24px');
 	});
 
-	test('major grid lines are heavier (2px) than minor (1px)', () => {
-		render(ThemedHarness, {
+	test('major grid lines are heavier (2px) than minor (1px)', async () => {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: Backdrop,
 			componentProps: { children: body }
@@ -75,8 +75,8 @@ describe('Backdrop', () => {
 		expect(bg).toContain('1px'); // minor line width
 	});
 
-	test('Samaritan grid lines are faint black', () => {
-		render(ThemedHarness, {
+	test('Samaritan grid lines are faint black', async () => {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: Backdrop,
 			componentProps: { children: body }
@@ -87,13 +87,21 @@ describe('Backdrop', () => {
 		expect(getComputedStyle(layer()).backgroundImage).toMatch(/rgba\(0, 0, 0, 0\.\d+\)/);
 	});
 
-	test('The Machine grid lines are faint white (theme-aware)', () => {
-		render(ThemedHarness, { theme: 'machine', Comp: Backdrop, componentProps: { children: body } });
+	test('The Machine grid lines are faint white (theme-aware)', async () => {
+		await render(ThemedHarness, {
+			theme: 'machine',
+			Comp: Backdrop,
+			componentProps: { children: body }
+		});
 		expect(getComputedStyle(layer()).backgroundImage).toMatch(/rgba\(255, 255, 255, 0\.\d+\)/);
 	});
 
-	test('grid layer is non-interactive', () => {
-		render(ThemedHarness, { theme: 'machine', Comp: Backdrop, componentProps: { children: body } });
+	test('grid layer is non-interactive', async () => {
+		await render(ThemedHarness, {
+			theme: 'machine',
+			Comp: Backdrop,
+			componentProps: { children: body }
+		});
 		expect(getComputedStyle(layer()).pointerEvents).toBe('none');
 	});
 });

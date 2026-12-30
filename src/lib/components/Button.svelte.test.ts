@@ -8,7 +8,7 @@ const label = (text: string) => createRawSnippet(() => ({ render: () => `<span>$
 
 describe('Button', () => {
 	test('renders a real <button> with an accessible name', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Button,
 			componentProps: { children: label('ACQUIRE') }
@@ -18,7 +18,7 @@ describe('Button', () => {
 
 	test('calls onclick when activated', async () => {
 		let clicks = 0;
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Button,
 			componentProps: { onclick: () => (clicks += 1), children: label('GO') }
@@ -27,8 +27,8 @@ describe('Button', () => {
 		expect(clicks).toBe(1);
 	});
 
-	test('is genuinely disabled when disabled', () => {
-		render(ThemedHarness, {
+	test('is genuinely disabled when disabled', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Button,
 			componentProps: { disabled: true, children: label('NO') }
@@ -37,8 +37,8 @@ describe('Button', () => {
 		expect(btn?.disabled).toBe(true);
 	});
 
-	test('threat tone uses the accent (full red in The Machine)', () => {
-		render(ThemedHarness, {
+	test('threat tone uses the accent (full red in The Machine)', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Button,
 			componentProps: { tone: 'threat', children: label('THREAT') }
@@ -49,8 +49,8 @@ describe('Button', () => {
 	});
 
 	// `solid` covers the Backdrop grid with the theme's base surface (white/black).
-	test('solid paints a white fill in Samaritan', () => {
-		render(ThemedHarness, {
+	test('solid paints a white fill in Samaritan', async () => {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: Button,
 			componentProps: { solid: true, children: label('SOLID') }
@@ -60,8 +60,8 @@ describe('Button', () => {
 		).toBe('rgb(255, 255, 255)');
 	});
 
-	test('solid paints a black fill in The Machine', () => {
-		render(ThemedHarness, {
+	test('solid paints a black fill in The Machine', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Button,
 			componentProps: { solid: true, children: label('SOLID') }

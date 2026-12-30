@@ -11,7 +11,7 @@ function tagEl(): HTMLElement {
 
 describe('DesignationTag', () => {
 	test('renders its label', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: DesignationTag,
 			componentProps: { label: 'PRIMARY ASSET' }
@@ -19,8 +19,8 @@ describe('DesignationTag', () => {
 		await expect.element(screen.getByText('PRIMARY ASSET')).toBeInTheDocument();
 	});
 
-	test('neutral tone uses the ink color (white in The Machine)', () => {
-		render(ThemedHarness, {
+	test('neutral tone uses the ink color (white in The Machine)', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: DesignationTag,
 			componentProps: { label: 'IRRELEVANT' }
@@ -28,8 +28,8 @@ describe('DesignationTag', () => {
 		expect(getComputedStyle(tagEl()).color).toBe('rgb(255, 255, 255)');
 	});
 
-	test('threat tone uses the accent — full red in The Machine', () => {
-		render(ThemedHarness, {
+	test('threat tone uses the accent — full red in The Machine', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: DesignationTag,
 			componentProps: { label: 'THREAT', tone: 'threat' }
@@ -37,8 +37,8 @@ describe('DesignationTag', () => {
 		expect(getComputedStyle(tagEl()).color).toBe('rgb(255, 0, 0)');
 	});
 
-	test('threat tone is crisp red in Samaritan', () => {
-		render(ThemedHarness, {
+	test('threat tone is crisp red in Samaritan', async () => {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: DesignationTag,
 			componentProps: { label: 'THREAT', tone: 'threat' }
@@ -47,8 +47,8 @@ describe('DesignationTag', () => {
 	});
 
 	// `solid` covers the Backdrop grid with the theme's base surface.
-	test('solid paints a white fill in Samaritan', () => {
-		render(ThemedHarness, {
+	test('solid paints a white fill in Samaritan', async () => {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: DesignationTag,
 			componentProps: { label: 'SOLID', solid: true }

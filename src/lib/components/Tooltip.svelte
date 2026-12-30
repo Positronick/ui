@@ -100,8 +100,10 @@
 			role="tooltip"
 			id={bubbleId}
 			data-theme={overlayTheme.current}
-			data-side={side}>{text}</span
+			data-side={side}
 		>
+			{text}
+		</span>
 	{/if}
 </span>
 

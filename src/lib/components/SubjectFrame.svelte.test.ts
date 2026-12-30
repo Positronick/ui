@@ -21,7 +21,7 @@ function reticle(): HTMLElement {
 
 describe('SubjectFrame', () => {
 	test('frames its content and shows the designation', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: SubjectFrame,
 			componentProps: { designation: 'PRIMARY ASSET', children: body }
@@ -30,8 +30,8 @@ describe('SubjectFrame', () => {
 		await expect.element(screen.getByText('PRIMARY ASSET')).toBeInTheDocument();
 	});
 
-	test('renders four corner brackets', () => {
-		render(ThemedHarness, {
+	test('renders four corner brackets', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: SubjectFrame,
 			componentProps: { children: body }
@@ -41,8 +41,8 @@ describe('SubjectFrame', () => {
 
 	// The motif is theme-driven: The Machine glows its brackets and hides the
 	// reticle; Samaritan is crisp (no glow) and shows the crosshair.
-	test('The Machine: glowing brackets, hidden reticle', () => {
-		render(ThemedHarness, {
+	test('The Machine: glowing brackets, hidden reticle', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: SubjectFrame,
 			componentProps: { children: body }
@@ -51,8 +51,8 @@ describe('SubjectFrame', () => {
 		expect(getComputedStyle(reticle()).display).toBe('none');
 	});
 
-	test('Samaritan: crisp brackets (no glow), visible reticle', () => {
-		render(ThemedHarness, {
+	test('Samaritan: crisp brackets (no glow), visible reticle', async () => {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: SubjectFrame,
 			componentProps: { children: body }
@@ -61,8 +61,8 @@ describe('SubjectFrame', () => {
 		expect(getComputedStyle(reticle()).display).toBe('block');
 	});
 
-	test('threat tone tints the brackets with the accent', () => {
-		render(ThemedHarness, {
+	test('threat tone tints the brackets with the accent', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: SubjectFrame,
 			componentProps: { tone: 'threat', children: body }
@@ -71,8 +71,8 @@ describe('SubjectFrame', () => {
 	});
 
 	// `solid` covers the Backdrop grid with the theme's base surface.
-	test('solid paints a white fill in Samaritan', () => {
-		render(ThemedHarness, {
+	test('solid paints a white fill in Samaritan', async () => {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: SubjectFrame,
 			componentProps: { solid: true, children: body }

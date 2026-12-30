@@ -10,7 +10,7 @@ const options = [
 
 describe('ChipGroup', () => {
 	test('is a labelled group with an "All" chip plus one per option', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: ChipGroup,
 			componentProps: { value: null, options, allLabel: 'All', ariaLabel: 'Filter by letter' }
@@ -22,7 +22,7 @@ describe('ChipGroup', () => {
 	});
 
 	test('selecting an option presses it and clears the others', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: ChipGroup,
 			componentProps: { value: null, options, allLabel: 'All', ariaLabel: 'Filter' }
@@ -37,7 +37,7 @@ describe('ChipGroup', () => {
 	});
 
 	test('clicking the active option toggles it back off', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: ChipGroup,
 			componentProps: { value: 'a', options, allLabel: 'All', ariaLabel: 'Filter' }

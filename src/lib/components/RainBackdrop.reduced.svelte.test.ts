@@ -31,7 +31,7 @@ function hasInk(): boolean {
 
 describe('RainBackdrop (reduced motion)', () => {
 	test('paints a single static frame that never changes', async () => {
-		render(ThemedHarness, {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: RainBackdrop,
 			componentProps: { children: body, intensity: 1 }

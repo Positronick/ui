@@ -10,8 +10,8 @@ function fallback(): HTMLElement {
 }
 
 describe('UserAvatar', () => {
-	test('renders the profile image at the requested size', () => {
-		render(ThemedHarness, {
+	test('renders the profile image at the requested size', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: UserAvatar,
 			componentProps: {
@@ -28,8 +28,8 @@ describe('UserAvatar', () => {
 		expect(img!.getAttribute('height')).toBe('36');
 	});
 
-	test('falls back to the uppercased first initial when there is no image', () => {
-		render(ThemedHarness, {
+	test('falls back to the uppercased first initial when there is no image', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: UserAvatar,
 			componentProps: { user: { name: 'root' }, size: 44 }
@@ -39,8 +39,8 @@ describe('UserAvatar', () => {
 		expect(fallback().textContent?.trim()).toBe('R');
 	});
 
-	test('shows "?" when there is neither image nor name', () => {
-		render(ThemedHarness, {
+	test('shows "?" when there is neither image nor name', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: UserAvatar,
 			componentProps: { user: {}, size: 32 }
@@ -48,8 +48,8 @@ describe('UserAvatar', () => {
 		expect(fallback().textContent?.trim()).toBe('?');
 	});
 
-	test('monogram surface is white-translucent in The Machine (dark theme)', () => {
-		render(ThemedHarness, {
+	test('monogram surface is white-translucent in The Machine (dark theme)', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: UserAvatar,
 			componentProps: { user: { name: 'Sameen Shaw' }, size: 36 }
@@ -58,8 +58,8 @@ describe('UserAvatar', () => {
 		expect(getComputedStyle(fallback()).backgroundColor).toContain('255, 255, 255');
 	});
 
-	test('monogram surface is black-translucent in Samaritan (light theme)', () => {
-		render(ThemedHarness, {
+	test('monogram surface is black-translucent in Samaritan (light theme)', async () => {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: UserAvatar,
 			componentProps: { user: { name: 'Sameen Shaw' }, size: 36 }

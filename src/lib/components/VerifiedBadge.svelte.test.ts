@@ -10,8 +10,8 @@ function sealBg(): SVGElement {
 }
 
 describe('VerifiedBadge', () => {
-	test('official seal fills with the accent red in The Machine', () => {
-		render(ThemedHarness, {
+	test('official seal fills with the accent red in The Machine', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: VerifiedBadge,
 			componentProps: { tier: 'official' }
@@ -19,8 +19,8 @@ describe('VerifiedBadge', () => {
 		expect(getComputedStyle(sealBg()).fill).toBe('rgb(255, 0, 0)');
 	});
 
-	test('official seal is crisp red in Samaritan', () => {
-		render(ThemedHarness, {
+	test('official seal is crisp red in Samaritan', async () => {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: VerifiedBadge,
 			componentProps: { tier: 'official' }
@@ -28,8 +28,8 @@ describe('VerifiedBadge', () => {
 		expect(getComputedStyle(sealBg()).fill).toBe('rgb(232, 0, 13)');
 	});
 
-	test('verified seal fills with ink (white) in The Machine', () => {
-		render(ThemedHarness, {
+	test('verified seal fills with ink (white) in The Machine', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: VerifiedBadge,
 			componentProps: { tier: 'verified' }
@@ -37,8 +37,8 @@ describe('VerifiedBadge', () => {
 		expect(getComputedStyle(sealBg()).fill).toBe('rgb(255, 255, 255)');
 	});
 
-	test('verified seal fills with ink (black) in Samaritan', () => {
-		render(ThemedHarness, {
+	test('verified seal fills with ink (black) in Samaritan', async () => {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: VerifiedBadge,
 			componentProps: { tier: 'verified' }
@@ -47,7 +47,7 @@ describe('VerifiedBadge', () => {
 	});
 
 	test('defaults the accessible label to the tier name', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: VerifiedBadge,
 			componentProps: { tier: 'official' }
@@ -56,7 +56,7 @@ describe('VerifiedBadge', () => {
 	});
 
 	test('uses "Verified" as the default label for the verified tier', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: VerifiedBadge,
 			componentProps: { tier: 'verified' }
@@ -65,7 +65,7 @@ describe('VerifiedBadge', () => {
 	});
 
 	test('a custom label overrides the default', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: VerifiedBadge,
 			componentProps: { tier: 'official', label: 'First-party author' }

@@ -10,7 +10,7 @@ const content = createRawSnippet(() => ({
 
 describe('Terminal', () => {
 	test('renders its content and prompt sigil', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Terminal,
 			componentProps: { prompt: '$', children: content }
@@ -19,8 +19,8 @@ describe('Terminal', () => {
 		await expect.element(screen.getByText('$')).toBeInTheDocument();
 	});
 
-	test('uses a monospace font and a blinking cursor', () => {
-		render(ThemedHarness, {
+	test('uses a monospace font and a blinking cursor', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Terminal,
 			componentProps: { children: content }
@@ -36,7 +36,7 @@ describe('Terminal', () => {
 		// (the spy auto-restores, so no global state leaks into the other tests).
 		const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined);
 
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Terminal,
 			componentProps: { prompt: '$', children: content }
@@ -48,8 +48,8 @@ describe('Terminal', () => {
 		writeText.mockRestore();
 	});
 
-	test('shows no copy button when there is no command', () => {
-		render(ThemedHarness, {
+	test('shows no copy button when there is no command', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Terminal,
 			componentProps: { prompt: '$' }
@@ -57,8 +57,8 @@ describe('Terminal', () => {
 		expect(document.querySelector('.pn-terminal__copy')).toBeNull();
 	});
 
-	test('omits the cursor when cursor={false}', () => {
-		render(ThemedHarness, {
+	test('omits the cursor when cursor={false}', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Terminal,
 			componentProps: { children: content, cursor: false }
@@ -66,8 +66,8 @@ describe('Terminal', () => {
 		expect(document.querySelector('.pn-terminal__cursor')).toBeNull();
 	});
 
-	test('copy button is a 44x44 minimum tap target', () => {
-		render(ThemedHarness, {
+	test('copy button is a 44x44 minimum tap target', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Terminal,
 			componentProps: { children: content }
@@ -78,8 +78,8 @@ describe('Terminal', () => {
 		expect(rect.height).toBeGreaterThanOrEqual(44);
 	});
 
-	test('copy button renders a glyph-free inline icon, never the U+29C9 tofu character', () => {
-		render(ThemedHarness, {
+	test('copy button renders a glyph-free inline icon, never the U+29C9 tofu character', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Terminal,
 			componentProps: { children: content }
@@ -93,7 +93,7 @@ describe('Terminal', () => {
 
 	test('the copied icon swaps to a check mark, still with no text glyph', async () => {
 		const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined);
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Terminal,
 			componentProps: { children: content }

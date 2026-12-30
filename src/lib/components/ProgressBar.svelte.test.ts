@@ -16,7 +16,7 @@ function fill(): HTMLElement {
 
 describe('ProgressBar', () => {
 	test('exposes progressbar semantics with the current value', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: ProgressBar,
 			componentProps: { value: 42, label: 'Acquiring' }
@@ -27,8 +27,8 @@ describe('ProgressBar', () => {
 		expect(bar().getAttribute('aria-valuenow')).toBe('42');
 	});
 
-	test('fill width reflects value/max', () => {
-		render(ThemedHarness, {
+	test('fill width reflects value/max', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: ProgressBar,
 			componentProps: { value: 25, max: 100 }
@@ -36,8 +36,8 @@ describe('ProgressBar', () => {
 		expect(fill().style.width).toBe('25%');
 	});
 
-	test('clamps out-of-range values', () => {
-		render(ThemedHarness, {
+	test('clamps out-of-range values', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: ProgressBar,
 			componentProps: { value: 250, max: 100 }
@@ -45,16 +45,20 @@ describe('ProgressBar', () => {
 		expect(fill().style.width).toBe('100%');
 	});
 
-	test('fill uses the accent — full red in The Machine', () => {
-		render(ThemedHarness, { theme: 'machine', Comp: ProgressBar, componentProps: { value: 50 } });
+	test('fill uses the accent — full red in The Machine', async () => {
+		await render(ThemedHarness, {
+			theme: 'machine',
+			Comp: ProgressBar,
+			componentProps: { value: 50 }
+		});
 		expect(getComputedStyle(fill()).backgroundColor).toBe('rgb(255, 0, 0)');
 	});
 
 	// `solid` overrides the translucent track with the theme's base surface — white in
 	// Samaritan, black in The Machine (where the empty track then matches the page base,
 	// delineated by its border; this pins that intentional dark-theme behavior).
-	test('solid paints a white track in Samaritan', () => {
-		render(ThemedHarness, {
+	test('solid paints a white track in Samaritan', async () => {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: ProgressBar,
 			componentProps: { value: 50, solid: true }
@@ -62,8 +66,8 @@ describe('ProgressBar', () => {
 		expect(getComputedStyle(bar()).backgroundColor).toBe('rgb(255, 255, 255)');
 	});
 
-	test('solid paints a black track in The Machine', () => {
-		render(ThemedHarness, {
+	test('solid paints a black track in The Machine', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: ProgressBar,
 			componentProps: { value: 50, solid: true }

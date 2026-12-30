@@ -18,7 +18,7 @@ const props = (overrides: Record<string, unknown> = {}) => ({
 
 describe('SortControl', () => {
 	test('renders a labelled group with one pressed chip per active field', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: SortControl,
 			componentProps: props({ label: 'Sort' })
@@ -31,7 +31,7 @@ describe('SortControl', () => {
 	});
 
 	test('the active field announces its direction and shows the matching arrow', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: SortControl,
 			componentProps: props()
@@ -42,7 +42,7 @@ describe('SortControl', () => {
 	});
 
 	test('clicking the active field flips the direction', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: SortControl,
 			componentProps: props()
@@ -57,7 +57,7 @@ describe('SortControl', () => {
 	test("switching fields applies the new field's default direction", async () => {
 		// Each field has a natural reading order (Date → newest first); switching
 		// must apply it rather than carry over the previous field's direction.
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: SortControl,
 			componentProps: props()
@@ -69,7 +69,7 @@ describe('SortControl', () => {
 	});
 
 	test('a field without defaultDir falls back to ascending', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: SortControl,
 			componentProps: props({ field: 'date', dir: 'desc' })

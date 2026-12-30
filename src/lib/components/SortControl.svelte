@@ -48,9 +48,9 @@
 					? `Sort by ${f.label}, ${dir === 'asc' ? 'ascending' : 'descending'}`
 					: `Sort by ${f.label}`}
 			>
-				{f.label}{#if field === f.value}<span class="pn-sort__arrow" aria-hidden="true"
-						>{dir === 'asc' ? '↑' : '↓'}</span
-					>{/if}
+				{f.label}{#if field === f.value}<span class="pn-sort__arrow" aria-hidden="true">
+						{dir === 'asc' ? '↑' : '↓'}
+					</span>{/if}
 			</Chip>
 		{/each}
 	</div>

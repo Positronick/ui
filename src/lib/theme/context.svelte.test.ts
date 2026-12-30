@@ -7,7 +7,7 @@ import { oppositeTheme } from './context.js';
 
 describe('theme context', () => {
 	test('useTheme exposes the active theme and setTheme switches it', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: ThemeConsumer,
 			componentProps: {}
@@ -20,17 +20,17 @@ describe('theme context', () => {
 			.toBeInTheDocument();
 	});
 
-	test('useTheme throws when used outside a ThemeProvider', () => {
-		expect(() => render(ThemeConsumer, {})).toThrow(/ThemeProvider/);
+	test('useTheme throws when used outside a ThemeProvider', async () => {
+		await expect(render(ThemeConsumer, {})).rejects.toThrow(/ThemeProvider/);
 	});
 
-	test('oppositeTheme maps each theme to the other polarity', () => {
+	test('oppositeTheme maps each theme to the other polarity', async () => {
 		expect(oppositeTheme('machine')).toBe('samaritan');
 		expect(oppositeTheme('samaritan')).toBe('machine');
 	});
 
 	test('useThemeOptional resolves the context inside a ThemeProvider', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: OptionalThemeConsumer,
 			componentProps: {}
@@ -39,7 +39,7 @@ describe('theme context', () => {
 	});
 
 	test('useThemeOptional returns undefined (no throw) outside a ThemeProvider', async () => {
-		const screen = render(OptionalThemeConsumer, {});
+		const screen = await render(OptionalThemeConsumer, {});
 		await expect.element(screen.getByText('theme:none')).toBeInTheDocument();
 	});
 });

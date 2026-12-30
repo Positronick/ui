@@ -84,8 +84,10 @@
 	>
 		{label}{#if selectedLabel}: {selectedLabel}{/if}<span
 			class="pn-dropdown__caret"
-			aria-hidden="true">▾</span
+			aria-hidden="true"
 		>
+			▾
+		</span>
 	</Chip>
 
 	{#if open}

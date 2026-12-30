@@ -17,8 +17,8 @@ function active(): HTMLAnchorElement[] {
 }
 
 describe('SectionNav', () => {
-	test('renders every item as a link inside a labelled nav landmark', () => {
-		render(ThemedHarness, {
+	test('renders every item as a link inside a labelled nav landmark', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: SectionNav,
 			componentProps: { items, current: '/docs', label: 'Docs sections' }
@@ -33,8 +33,8 @@ describe('SectionNav', () => {
 		expect(links().map((a) => a.textContent?.trim())).toEqual(['Overview', 'Start', 'API']);
 	});
 
-	test('default matcher is EXACT — a child path does not light up the parent', () => {
-		render(ThemedHarness, {
+	test('default matcher is EXACT — a child path does not light up the parent', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: SectionNav,
 			componentProps: { items, current: '/docs/start', label: 'Docs' }
@@ -45,8 +45,8 @@ describe('SectionNav', () => {
 		expect(startLink.classList.contains('on')).toBe(true);
 	});
 
-	test('no item is active when nothing matches', () => {
-		render(ThemedHarness, {
+	test('no item is active when nothing matches', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: SectionNav,
 			componentProps: { items, current: '/elsewhere', label: 'Docs' }
@@ -54,8 +54,8 @@ describe('SectionNav', () => {
 		expect(active()).toHaveLength(0);
 	});
 
-	test('an isActive predicate overrides the default (e.g. prefix match)', () => {
-		render(ThemedHarness, {
+	test('an isActive predicate overrides the default (e.g. prefix match)', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: SectionNav,
 			componentProps: {
@@ -75,7 +75,7 @@ describe('SectionNav', () => {
 
 	test('scrolls the active item into view (mobile scroll-row)', async () => {
 		const spy = vi.spyOn(HTMLElement.prototype, 'scrollIntoView').mockImplementation(() => {});
-		render(ThemedHarness, {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: SectionNav,
 			componentProps: { items, current: '/docs/api', label: 'Docs' }
@@ -86,8 +86,8 @@ describe('SectionNav', () => {
 		spy.mockRestore();
 	});
 
-	test('active item reads as ink, inactive as dim — The Machine', () => {
-		render(ThemedHarness, {
+	test('active item reads as ink, inactive as dim — The Machine', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: SectionNav,
 			componentProps: { items, current: '/docs/start', label: 'Docs' }
@@ -98,8 +98,8 @@ describe('SectionNav', () => {
 		expect(getComputedStyle(off).color).toBe('rgba(255, 255, 255, 0.6)');
 	});
 
-	test('active item reads as ink in Samaritan (theme reactivity)', () => {
-		render(ThemedHarness, {
+	test('active item reads as ink in Samaritan (theme reactivity)', async () => {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: SectionNav,
 			componentProps: { items, current: '/docs/start', label: 'Docs' }

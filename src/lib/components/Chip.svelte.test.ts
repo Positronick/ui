@@ -8,7 +8,7 @@ const label = (text: string) => createRawSnippet(() => ({ render: () => `<span>$
 
 describe('Chip', () => {
 	test('is a toggle button reflecting pressed state', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Chip,
 			componentProps: { pressed: true, children: label('REACT') }
@@ -20,7 +20,7 @@ describe('Chip', () => {
 
 	test('calls onclick when activated', async () => {
 		let clicks = 0;
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Chip,
 			componentProps: { onclick: () => (clicks += 1), children: label('GO') }
@@ -29,8 +29,8 @@ describe('Chip', () => {
 		expect(clicks).toBe(1);
 	});
 
-	test('pressed fills with the accent, inverting text to the page ink (The Machine)', () => {
-		render(ThemedHarness, {
+	test('pressed fills with the accent, inverting text to the page ink (The Machine)', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Chip,
 			componentProps: { pressed: true, children: label('ON') }
@@ -41,8 +41,8 @@ describe('Chip', () => {
 		expect(getComputedStyle(el).color).toBe('rgb(0, 0, 0)');
 	});
 
-	test('pressed fill uses the desaturated red in Samaritan', () => {
-		render(ThemedHarness, {
+	test('pressed fill uses the desaturated red in Samaritan', async () => {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: Chip,
 			componentProps: { pressed: true, children: label('ON') }
@@ -53,7 +53,7 @@ describe('Chip', () => {
 	});
 
 	test('renders a link with aria-current when href + current', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Chip,
 			componentProps: { href: '/registry', current: true, children: label('ALL') }
@@ -63,8 +63,8 @@ describe('Chip', () => {
 		await expect.element(link).toHaveAttribute('aria-current', 'page');
 	});
 
-	test('menu-trigger mode uses haspopup/expanded instead of aria-pressed', () => {
-		render(ThemedHarness, {
+	test('menu-trigger mode uses haspopup/expanded instead of aria-pressed', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Chip,
 			componentProps: { hasPopup: 'menu', expanded: true, pressed: true, children: label('SORT') }
@@ -77,11 +77,11 @@ describe('Chip', () => {
 		expect(btn.getAttribute('data-active')).toBe('true');
 	});
 
-	test('expanded alone makes an honest disclosure trigger (no aria-haspopup)', () => {
+	test('expanded alone makes an honest disclosure trigger (no aria-haspopup)', async () => {
 		// A popup of plain buttons is a disclosure, not an ARIA menu — `expanded`
 		// without `hasPopup` must not imply menu semantics, and the trigger is not
 		// an aria-pressed toggle while it is a disclosure.
-		render(ThemedHarness, {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Chip,
 			componentProps: { expanded: false, pressed: true, children: label('FILTER') }
@@ -93,8 +93,8 @@ describe('Chip', () => {
 		expect(btn.getAttribute('data-active')).toBe('true');
 	});
 
-	test('ariaControls links the trigger to its popup', () => {
-		render(ThemedHarness, {
+	test('ariaControls links the trigger to its popup', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Chip,
 			componentProps: { expanded: true, ariaControls: 'popup-1', children: label('FILTER') }

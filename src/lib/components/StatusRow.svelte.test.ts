@@ -11,7 +11,7 @@ function valueEl(): HTMLElement {
 
 describe('StatusRow', () => {
 	test('renders its label and value', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: StatusRow,
 			componentProps: { label: 'Status', value: 'ONLINE' }
@@ -20,8 +20,8 @@ describe('StatusRow', () => {
 		await expect.element(screen.getByText('ONLINE')).toBeInTheDocument();
 	});
 
-	test('has a hairline divider (1px solid, from the line token)', () => {
-		render(ThemedHarness, {
+	test('has a hairline divider (1px solid, from the line token)', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: StatusRow,
 			componentProps: { label: 'A', value: 'B' }
@@ -32,8 +32,8 @@ describe('StatusRow', () => {
 	});
 
 	// Why: emphasis is theme-relative. The Machine glows; Samaritan must stay crisp.
-	test('accent value glows red in The Machine', () => {
-		render(ThemedHarness, {
+	test('accent value glows red in The Machine', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: StatusRow,
 			componentProps: { label: 'Threat', value: 'DETECTED', accent: true }
@@ -43,8 +43,8 @@ describe('StatusRow', () => {
 		expect(cs.textShadow).not.toBe('none');
 	});
 
-	test('accent value is crisp red with no glow in Samaritan', () => {
-		render(ThemedHarness, {
+	test('accent value is crisp red with no glow in Samaritan', async () => {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: StatusRow,
 			componentProps: { label: 'Threat', value: 'DETECTED', accent: true }
@@ -55,8 +55,8 @@ describe('StatusRow', () => {
 	});
 
 	// `solid` covers the Backdrop grid with the theme's base surface.
-	test('solid paints a white fill in Samaritan', () => {
-		render(ThemedHarness, {
+	test('solid paints a white fill in Samaritan', async () => {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: StatusRow,
 			componentProps: { label: 'A', value: 'B', solid: true }

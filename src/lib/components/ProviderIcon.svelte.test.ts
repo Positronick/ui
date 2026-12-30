@@ -12,8 +12,8 @@ function svg(): SVGSVGElement {
 describe('ProviderIcon', () => {
 	// Every provider branch must render its inline mark — covers all four #if arms.
 	for (const provider of ['github', 'google', 'twitter', 'apple'] as const) {
-		test(`renders an <svg> for ${provider}`, () => {
-			render(ThemedHarness, {
+		test(`renders an <svg> for ${provider}`, async () => {
+			await render(ThemedHarness, {
 				theme: 'machine',
 				Comp: ProviderIcon,
 				componentProps: { provider }
@@ -24,8 +24,8 @@ describe('ProviderIcon', () => {
 
 	// A monochrome mark inherits the themed ink via currentColor — assert both polarities,
 	// since this is the whole reason GitHub/Apple aren't hard-coded.
-	test('github inherits currentColor (white ink) in The Machine', () => {
-		render(ThemedHarness, {
+	test('github inherits currentColor (white ink) in The Machine', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: ProviderIcon,
 			componentProps: { provider: 'github' }
@@ -33,8 +33,8 @@ describe('ProviderIcon', () => {
 		expect(getComputedStyle(svg()).fill).toBe('rgb(255, 255, 255)');
 	});
 
-	test('github inherits currentColor (black ink) in Samaritan', () => {
-		render(ThemedHarness, {
+	test('github inherits currentColor (black ink) in Samaritan', async () => {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: ProviderIcon,
 			componentProps: { provider: 'github' }
@@ -42,8 +42,8 @@ describe('ProviderIcon', () => {
 		expect(getComputedStyle(svg()).fill).toBe('rgb(0, 0, 0)');
 	});
 
-	test('apple inherits currentColor too', () => {
-		render(ThemedHarness, {
+	test('apple inherits currentColor too', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: ProviderIcon,
 			componentProps: { provider: 'apple' }
@@ -51,8 +51,8 @@ describe('ProviderIcon', () => {
 		expect(getComputedStyle(svg()).fill).toBe('rgb(255, 255, 255)');
 	});
 
-	test('google keeps its fixed multicolor brand fill, not currentColor', () => {
-		render(ThemedHarness, {
+	test('google keeps its fixed multicolor brand fill, not currentColor', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: ProviderIcon,
 			componentProps: { provider: 'google' }
@@ -66,8 +66,8 @@ describe('ProviderIcon', () => {
 		expect(getComputedStyle(green).fill).toBe('rgb(52, 168, 83)');
 	});
 
-	test('size drives the svg width and height', () => {
-		render(ThemedHarness, {
+	test('size drives the svg width and height', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: ProviderIcon,
 			componentProps: { provider: 'twitter', size: 32 }

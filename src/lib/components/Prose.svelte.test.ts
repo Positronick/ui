@@ -29,7 +29,7 @@ function el(sel: string): HTMLElement {
 
 describe('Prose', () => {
 	test('renders the children verbatim (no internal {@html})', async () => {
-		const screen = render(ThemedHarness, {
+		const screen = await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Prose,
 			componentProps: { children: article }
@@ -39,8 +39,8 @@ describe('Prose', () => {
 		await expect.element(screen.getByTestId('bq')).toBeInTheDocument();
 	});
 
-	test('forwards an extra class onto the root', () => {
-		render(ThemedHarness, {
+	test('forwards an extra class onto the root', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Prose,
 			componentProps: { children: article, class: 'my-prose' }
@@ -48,8 +48,12 @@ describe('Prose', () => {
 		expect(document.querySelector('.pn-prose.my-prose')).not.toBeNull();
 	});
 
-	test('h1 uses the display font and the accent colour in The Machine', () => {
-		render(ThemedHarness, { theme: 'machine', Comp: Prose, componentProps: { children: article } });
+	test('h1 uses the display font and the accent colour in The Machine', async () => {
+		await render(ThemedHarness, {
+			theme: 'machine',
+			Comp: Prose,
+			componentProps: { children: article }
+		});
 		const cs = getComputedStyle(el('h1'));
 		// Accent red (machine) — this is the typographic signal the component exists to apply.
 		expect(cs.color).toBe('rgb(255, 0, 0)');
@@ -57,14 +61,18 @@ describe('Prose', () => {
 		expect(cs.textTransform).toBe('uppercase');
 	});
 
-	test('blockquote carries an accent left-rule and code uses the mono font (The Machine)', () => {
-		render(ThemedHarness, { theme: 'machine', Comp: Prose, componentProps: { children: article } });
+	test('blockquote carries an accent left-rule and code uses the mono font (The Machine)', async () => {
+		await render(ThemedHarness, {
+			theme: 'machine',
+			Comp: Prose,
+			componentProps: { children: article }
+		});
 		expect(getComputedStyle(el('blockquote')).borderLeftColor).toBe('rgb(255, 0, 0)');
 		expect(getComputedStyle(el('code')).fontFamily).toContain('JetBrains Mono');
 	});
 
-	test('collapses the leading margin of the first child (so it sits flush under a title)', () => {
-		render(ThemedHarness, {
+	test('collapses the leading margin of the first child (so it sits flush under a title)', async () => {
+		await render(ThemedHarness, {
 			theme: 'machine',
 			Comp: Prose,
 			componentProps: { children: soloHeading }
@@ -72,14 +80,18 @@ describe('Prose', () => {
 		expect(getComputedStyle(el('h1')).marginTop).toBe('0px');
 	});
 
-	test('a heading that is NOT the first child keeps its normal leading margin', () => {
+	test('a heading that is NOT the first child keeps its normal leading margin', async () => {
 		// In `article` the h1 is nested under a wrapper div, so the reset must not touch it.
-		render(ThemedHarness, { theme: 'machine', Comp: Prose, componentProps: { children: article } });
+		await render(ThemedHarness, {
+			theme: 'machine',
+			Comp: Prose,
+			componentProps: { children: article }
+		});
 		expect(getComputedStyle(el('h1')).marginTop).toBe('24px'); // var(--pn-space-5) = 1.5rem
 	});
 
-	test('h1 picks up the Samaritan accent (crisp red), proving theme reactivity', () => {
-		render(ThemedHarness, {
+	test('h1 picks up the Samaritan accent (crisp red), proving theme reactivity', async () => {
+		await render(ThemedHarness, {
 			theme: 'samaritan',
 			Comp: Prose,
 			componentProps: { children: article }
